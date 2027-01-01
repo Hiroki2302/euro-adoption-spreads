@@ -1,0 +1,35 @@
+[project]
+name = "euro-adoption-spreads"
+version = "0.1.0"
+description = "Timing and size of 10-year sovereign spread compression against the Bund around euro adoption"
+authors = [
+    { name = "Hiroki2302", email = "108777905+Hiroki2302@users.noreply.github.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# Use only the system Python (Windows Smart App Control blocks uv-managed interpreters).
+python-preference = "only-system"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
