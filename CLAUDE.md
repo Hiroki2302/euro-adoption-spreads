@@ -27,7 +27,7 @@ bond spreads over the German Bund narrow?
 | CY, MT | 2007-07-10 | 2008-01-01 |
 | SK | 2008-07-08 | 2009-01-01 |
 | LV | 2013-07-09 | 2014-01-01 |
-| LT | 2014-07-23 (re-verify against EUR-Lex or another official source) | 2015-01-01 |
+| LT | 2014-07-23 (verified: Council Decision 2014/509/EU, OJ L 228) | 2015-01-01 |
 | HR | 2022-07-12 | 2023-01-01 |
 | BG | 2025-07-08 | 2026-01-01 (post-entry window runs to the latest month) |
 

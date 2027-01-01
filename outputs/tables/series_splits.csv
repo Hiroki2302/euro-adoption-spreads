@@ -1,0 +1,2 @@
+country,first_series,second_series,overlap_start,overlap_end,overlap_months,overlap_months_equal,overlap_max_abs_diff,first_series_last_month,splice_month,first_series_last_value,second_series_value_at_last,second_series_value_at_splice,step_at_splice
+BG,IRS.M.BG.L.L40.CI.0000.BGN.N.Z,IRS.M.BG.L.L40.CI.0000.EUR.N.Z,2003-01,2025-12,276,276,0.0,2025-12,2026-01,3.93,3.93,3.93,0.0
