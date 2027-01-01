@@ -47,3 +47,5 @@ ADOPTION_EVENTS = (
 # Comparison group 2: non-adopters. GR uses a different set.
 NON_ADOPTER_COMPARATORS = ("PL", "CZ", "HU")
 GR_COMPARATORS = ("DK", "SE", "GB")
+# Extra non-adopter used only in an alternative comparison group (exploratory).
+EXTRA_NON_ADOPTERS = ("RO",)
