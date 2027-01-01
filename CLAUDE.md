@@ -115,7 +115,9 @@ not blind to the data; they are fixed here so they are not tuned to the results.
 
 Pipeline: `uv run python -m euro_adoption_spreads.check_data` (download + tables), then
 `uv run python -m euro_adoption_spreads.explore` (exploratory charts), then
-`uv run python -m euro_adoption_spreads.analyze` (Issue #9 tables and charts).
+`uv run python -m euro_adoption_spreads.analyze` (Issue #9 tables and charts), then
+`uv run python -m euro_adoption_spreads.report_figures` (report figures and tables).
+The research report is in `report/report_en.md` and `report/report_ja.md`.
 
 ## Commands
 
