@@ -119,6 +119,94 @@ def plot_joiner(
     return out_path
 
 
+def event_time(series: pd.Series, entry: pd.Timestamp) -> pd.Series:
+    """Re-index a monthly series by months relative to the entry month (entry = 0)."""
+    entry_month = pd.Period(entry, freq="M")
+    s = series.loc[series.first_valid_index() :]
+    offsets = [(p - entry_month).n for p in s.index]
+    return pd.Series(s.to_numpy(), index=offsets, name=series.name)
+
+
+ZOOM_TOP_BP = 700
+
+
+def plot_event_time(spreads: pd.DataFrame, events, out_path: Path) -> Path:
+    """All later joiners on one chart, x = months relative to euro entry (0).
+
+    Top panel: full scale. Bottom panel: the same lines with the y-axis cut at
+    ZOOM_TOP_BP so that smaller spreads stay readable. Nine series exceed the eight
+    categorical slots, so the ninth reuses slot 1 with a dashed line (composite
+    encoding) and every line is also named at its end.
+    """
+    fig, (top, bottom) = plt.subplots(
+        2, 1, figsize=(12, 9), dpi=150, sharex=True, gridspec_kw={"height_ratios": [1, 1.6]}
+    )
+    fig.patch.set_facecolor(SURFACE)
+    lo, hi = 0, 0
+    for i, event in enumerate(events):
+        s = event_time(spreads[event.country], pd.Timestamp(event.entry))
+        lo, hi = min(lo, s.index.min()), max(hi, s.index.max())
+        color = SERIES[i % len(SERIES)]
+        dash = "--" if i >= len(SERIES) else "-"
+        label = f"{event.country} (entry {event.entry:%Y-%m})"
+        for ax in (top, bottom):
+            ax.plot(s.index, s.to_numpy(), color=color, linestyle=dash, linewidth=1.5, label=label)
+        last = s.dropna()
+        y_end = last.iloc[-1]
+        if y_end <= ZOOM_TOP_BP:
+            bottom.annotate(
+                event.country,
+                xy=(last.index[-1], y_end),
+                xytext=(4, 0),
+                textcoords="offset points",
+                fontsize=8,
+                color=TEXT_PRIMARY,
+                va="center",
+            )
+    for ax in (top, bottom):
+        _style(ax)
+        ax.axvline(0, color=TEXT_PRIMARY, linewidth=1.0)
+        ax.set_xlim(lo, hi + 12)
+    top.annotate(
+        "Euro entry (month 0)",
+        xy=(0, 1.0),
+        xycoords=("data", "axes fraction"),
+        xytext=(4, -4),
+        textcoords="offset points",
+        fontsize=8,
+        color=TEXT_SECONDARY,
+        va="top",
+    )
+    y_min = min(spreads[e.country].min() for e in events)
+    bottom.set_ylim(min(-50, y_min - 25), ZOOM_TOP_BP)
+    top.set_ylabel("Spread vs Bund (bp)\nfull scale", color=TEXT_PRIMARY, fontsize=10)
+    bottom.set_ylabel(
+        f"Spread vs Bund (bp)\ny-axis cut at {ZOOM_TOP_BP} bp", color=TEXT_PRIMARY, fontsize=10
+    )
+    bottom.set_xlabel("Months relative to euro entry (entry month = 0)", color=TEXT_PRIMARY)
+    top.set_title(
+        "Later joiners: 10-year spread vs Bund by months relative to euro entry, full data range",
+        color=TEXT_PRIMARY,
+        fontsize=12,
+        loc="left",
+    )
+    bottom.legend(loc="upper left", bbox_to_anchor=(0.0, -0.14), ncol=5, frameon=False, fontsize=9)
+    fig.text(
+        0.01,
+        0.01,
+        NOTE + "\nBottom panel shows the same lines as the top panel with the y-axis cut at "
+        f"{ZOOM_TOP_BP} bp; values above it are off-scale there, not removed.",
+        fontsize=7,
+        color=TEXT_SECONDARY,
+        va="bottom",
+    )
+    fig.subplots_adjust(left=0.08, right=0.97, top=0.94, bottom=0.2, hspace=0.08)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, facecolor=SURFACE)
+    plt.close(fig)
+    return out_path
+
+
 def plot_founders(
     spreads: pd.DataFrame, countries: tuple[str, ...], median: pd.Series, out_path: Path
 ) -> Path:

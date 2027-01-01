@@ -31,7 +31,7 @@ def test_explore_writes_one_png_per_chart(tmp_path) -> None:
     raw.write_text(synthetic_irs_csv(), encoding="utf-8")
     paths = explore.run(raw, MILESTONES, tmp_path / "fig")
     names = sorted(p.name for p in paths)
-    expected = ["founding_members.png"] + [
+    expected = ["founding_members.png", "joiners_event_time.png"] + [
         f"joiner_{e.country}.png" for e in config.ADOPTION_EVENTS
     ]
     assert names == sorted(expected)

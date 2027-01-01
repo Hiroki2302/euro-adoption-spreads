@@ -24,7 +24,8 @@ def run(raw_csv: Path, milestone_csv: Path, out_dir: Path) -> list[Path]:
     paths = [
         plots.plot_founders(
             spr, config.CHART_A_COUNTRIES, founders_median, out_dir / "founding_members.png"
-        )
+        ),
+        plots.plot_event_time(spr, config.ADOPTION_EVENTS, out_dir / "joiners_event_time.png"),
     ]
     for event in config.ADOPTION_EVENTS:
         groups = {
