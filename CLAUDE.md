@@ -18,7 +18,7 @@ bond spreads over the German Bund narrow?
 - **Chart A:** 10-year spreads vs Germany for AT, BE, ES, FI, FR, IE, IT, NL, PT,
   from 1999-01 to the latest month. Supplementary panel from 1995.
   LU excluded (proxied by private-sector bonds until May 2010).
-- **Chart B:** event window, entry month = 0, months -24 to +23.
+- **Chart B:** event window, entry month = 0, months -24 to +23 (provisional; see Data policy).
 
 | Country | Formal decision | Euro entry |
 |---|---|---|
@@ -37,6 +37,21 @@ EE excluded: no comparable 10-year government bond series.
 1. Median of the nine Chart A countries.
 2. Median of non-adopters PL, CZ, HU. For GR only, use DK, SE, GB instead.
 
+Exploratory charts also show alternative groups, to see whether a reading depends on the
+choice of comparator: PL, CZ, HU plus RO; and the median of later joiners that entered
+earlier. A group median is shown only for months where every member has a value.
+
+**Approach:** descriptive and chart-based. Formal tests are not the goal at this stage.
+
+## Data policy (decided in Issue #5)
+
+- Collect and keep the **full history** of every series; do not cut data to a window.
+- Chart the full range first. Analysis windows are chosen later and may be narrowed.
+- Milestones (EU accession, ERM II entry, convergence report, Council decision, euro entry)
+  live in `reference/milestones.csv`, each with a status: `verified` (official source
+  quoted), `project_spec` (from this spec, not yet checked) or `unverified` (no date).
+  Never add a date that has not been checked; leave it empty and mark it `unverified`.
+
 ## Data
 
 - Primary: ECB Data API, dataset `IRS` (long-term interest rates, monthly).
@@ -52,7 +67,12 @@ EE excluded: no comparable 10-year government bond series.
 
 - `src/euro_adoption_spreads/`: package code
 - `tests/`: pytest tests (must run without network access)
+- `reference/`: hand-maintained reference tables (milestones), committed
 - `outputs/tables/`: committed summary tables
+- `outputs/figures/exploratory/`: committed exploratory charts
+
+Pipeline: `uv run python -m euro_adoption_spreads.check_data` (download + tables), then
+`uv run python -m euro_adoption_spreads.explore` (charts).
 
 ## Commands
 

@@ -54,6 +54,14 @@ def test_run_offline(tmp_path) -> None:
     fx = table[table["role"] == "h3_fx_pre_entry"]
     assert len(fx) == len(config.ADOPTION_EVENTS) and fx["meets_required"].all()
 
+    coverage = pd.read_csv(tmp_path / "out" / "series_coverage.csv")
+    assert "RO" in set(coverage["country"])
+    assert set(coverage["dataset"]) == {"IRS", "EXR"}
+    fx = coverage[coverage["dataset"] == "EXR"].set_index("currency")["country"]
+    assert fx["GRD"] == "GR" and fx["BGN"] == "BG"
+    bg = coverage[coverage["series_key"] == "IRS.M.BG.L.L40.CI.0000.BGN.N.Z"].iloc[0]
+    assert (bg["start"], bg["end"]) == ("1995-01", "2025-12")
+
     splits = pd.read_csv(tmp_path / "out" / "series_splits.csv")
     assert splits["country"].tolist() == ["BG"]
     assert splits["splice_month"].tolist() == ["2026-01"]

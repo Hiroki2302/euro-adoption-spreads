@@ -63,6 +63,10 @@ def yield_requirements(latest: str) -> list[Requirement]:
         Requirement(c, "comparison_nonadopter", nonadopter_start, nonadopter_end)
         for c in config.NON_ADOPTER_COMPARATORS
     ]
+    reqs += [
+        Requirement(c, "comparison_nonadopter_extra", nonadopter_start, nonadopter_end)
+        for c in config.EXTRA_NON_ADOPTERS
+    ]
     gr_start, gr_end = windows["GR"]
     reqs += [Requirement(c, "comparison_gr", gr_start, gr_end) for c in config.GR_COMPARATORS]
     return reqs

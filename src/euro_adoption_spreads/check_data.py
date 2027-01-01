@@ -1,7 +1,9 @@
-"""Issue #2: check availability of 10-year yields (ECB IRS) and legacy FX rates (ECB EXR).
+"""Check availability of 10-year yields (ECB IRS) and legacy FX rates (ECB EXR).
 
 Run with:  uv run python -m euro_adoption_spreads.check_data
-Writes raw downloads to data/raw/ and summary tables to outputs/tables/.
+Writes raw downloads (full history of every series) to data/raw/ and summary tables to
+outputs/tables/: series_coverage.csv (full history), data_availability.csv (provisional
+windows, for reference only) and series_splits.csv.
 """
 
 from __future__ import annotations
@@ -123,6 +125,63 @@ def fx_rows(data: pd.DataFrame, keys: list[str], dl: ecb.Download) -> list[dict]
     return rows
 
 
+COVERAGE_COLUMNS = [
+    "dataset",
+    "country",
+    "series_key",
+    "currency",
+    "start",
+    "end",
+    "n_obs",
+    "missing_total",
+    "missing_months",
+    "non_a_status",
+    "source_url",
+    "retrieved_at",
+]
+
+
+def coverage_rows(
+    data: pd.DataFrame, keys: list[str], dataset: str, dl: ecb.Download, *, daily: bool = False
+) -> list[dict]:
+    """Full-history coverage of every downloaded series, independent of any window.
+
+    For monthly series `missing_*` counts months with no value between the first and last
+    month; for daily series it counts published dates with a blank value.
+    """
+    currency_col = "CURRENCY" if daily else "CURRENCY_TRANS"
+    # IRS keys carry the country at position 2; EXR keys carry the currency there.
+    by_currency = {e.legacy_currency: e.country for e in config.ADOPTION_EVENTS}
+    rows = []
+    for key in keys:
+        obs = data[data["KEY"] == key]
+        if obs.empty:
+            continue
+        months = obs["TIME_PERIOD"].str[:7]
+        first, last = months.min(), months.max()
+        if daily:
+            s = availability.summarize_daily(obs, first, last)
+        else:
+            s = availability.summarize_monthly(obs, first, last)
+        rows.append(
+            {
+                "dataset": dataset,
+                "country": by_currency.get(key.split(".")[2], "") if daily else key.split(".")[2],
+                "series_key": key,
+                "currency": obs[currency_col].iloc[0],
+                "start": s["start"],
+                "end": s["end"],
+                "n_obs": s["n_obs"],
+                "missing_total": s["missing_total"],
+                "missing_months": "" if daily else s["missing_months_in_required"],
+                "non_a_status": _status_counts(obs, pd.Series(True, index=obs.index)),
+                "source_url": dl.url,
+                "retrieved_at": dl.retrieved_at,
+            }
+        )
+    return rows
+
+
 def split_rows(data: pd.DataFrame, keys: list[str]) -> list[dict]:
     """For every needed country with more than one 10-year series, describe the split."""
     countries = sorted({r.country for r in availability.yield_requirements("2000-01")})
@@ -175,6 +234,12 @@ def run(raw_dir: Path, out_dir: Path, get: ecb.Getter = ecb.http_get_text) -> pd
     out_dir.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_dir / "data_availability.csv", index=False)
     pd.DataFrame(split_rows(irs, irs_keys)).to_csv(out_dir / "series_splits.csv", index=False)
+    coverage = pd.DataFrame(
+        coverage_rows(irs, irs_keys, "IRS", irs_dl)
+        + coverage_rows(exr, exr_keys, "EXR", exr_dl, daily=True),
+        columns=COVERAGE_COLUMNS,
+    )
+    coverage.to_csv(out_dir / "series_coverage.csv", index=False)
     return table
 
 
