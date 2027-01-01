@@ -52,6 +52,37 @@ earlier. A group median is shown only for months where every member has a value.
   quoted), `project_spec` (from this spec, not yet checked) or `unverified` (no date).
   Never add a date that has not been checked; leave it empty and mark it `unverified`.
 
+## Reading rules for the descriptive analysis (Issue #9)
+
+Written on 2027-01-01, **before** any number in the analysis was computed. The author and
+Claude had already seen the exploratory full-range charts (Issue #5), so these rules are
+not blind to the data; they are fixed here so they are not tuned to the results.
+
+1. **Masking.** Every month inside a run of 3+ identical monthly yield values is treated as
+   missing ("no market price") for every country, including Germany and the comparison
+   countries. Original values are kept for an appendix comparison. Nothing is filled.
+2. **Window.** Main window: months -60 to +24 relative to the euro-entry month (0).
+   Full-range charts stay as the appendix.
+3. **Anchors.** The spread at an anchor month is the mean of the non-missing months within
+   +/-2 months of it; if none, the anchor is missing. Anchors: -60 (start), ERM II entry
+   (only if inside the window), convergence report, Council decision, 0 (entry), +24.
+4. **Inclusion.** A country enters the H1/H2 comparison only if the start, Council
+   decision and entry anchors all exist after masking. Window coverage (share of
+   non-missing months) is reported, not used as a cut-off.
+5. **H1/H2 reading.** Total narrowing N = S(start) - S(entry); narrowing before the
+   decision B = S(start) - S(decision); share = B / N. If N <= 0: "no narrowing".
+   If share > 0.5: "more before the decision" (leans H2); otherwise "more between the
+   decision and entry" (leans H1). Shares can fall outside 0-1 when spreads move in
+   opposite directions across phases; they are reported as they are.
+6. **Measures.** Main: spread vs Bund. Robustness: spread minus the founding-member
+   median, and minus the non-adopter median (PL, CZ, HU; DK, SE, GB for GR); and all of
+   these with unmasked data.
+7. **H3.** FX volatility = annualised standard deviation (x sqrt(252)) of daily log changes
+   of the national currency per euro over the 24 months before entry. Plotted against N
+   for included countries. Currencies with near-zero volatility (below 1% annualised) are
+   marked as near-fixed (a data-based flag, not a claim about the legal regime). A
+   Spearman rank correlation is shown as a reference value only; no test.
+
 ## Data quality (found in Issue #7)
 
 - Some convergence yields stay **unchanged for months** (e.g. LT 0.16% from 2020-07 to
@@ -83,7 +114,8 @@ earlier. A group median is shown only for months where every member has a value.
 - `outputs/figures/exploratory/`: committed exploratory charts
 
 Pipeline: `uv run python -m euro_adoption_spreads.check_data` (download + tables), then
-`uv run python -m euro_adoption_spreads.explore` (charts).
+`uv run python -m euro_adoption_spreads.explore` (exploratory charts), then
+`uv run python -m euro_adoption_spreads.analyze` (Issue #9 tables and charts).
 
 ## Commands
 

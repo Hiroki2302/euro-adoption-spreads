@@ -1,0 +1,8 @@
+{
+  "spearman_rho_reference_only": -0.1261312447773782,
+  "n": 7,
+  "figures": [
+    "outputs/figures/analysis/chart_b_event_window.png",
+    "outputs/figures/analysis/h3_fx_volatility.png"
+  ]
+}

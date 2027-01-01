@@ -223,6 +223,130 @@ def plot_event_time(spreads: pd.DataFrame, events, out_path: Path) -> Path:
     return out_path
 
 
+MILESTONE_STYLE = {
+    "erm2_entry": ("--", "ERM II"),
+    "convergence_report": (":", "Report"),
+    "council_decision": ("-", "Decision"),
+}
+
+
+def plot_event_window_grid(
+    panels: list[dict], window: tuple[int, int], out_path: Path, caption: str
+) -> Path:
+    """Chart B: one panel per later joiner, months relative to entry on x.
+
+    Each panel dict has: country, title, masked, original, groups (label -> Series),
+    offsets (milestone -> int | None). Series are indexed by event month.
+    """
+    fig, axes = plt.subplots(3, 3, figsize=(13, 10), dpi=150, sharex=True)
+    fig.patch.set_facecolor(SURFACE)
+    handles = {}
+    for ax, p in zip(axes.flat, panels, strict=True):
+        _style(ax)
+        ax.plot(p["original"].index, p["original"].to_numpy(), color="#bdbdbd", linewidth=1.0)
+        for slot, (label, s) in enumerate(p["groups"].items(), start=1):
+            (h,) = ax.plot(s.index, s.to_numpy(), color=SERIES[slot], linewidth=1.2)
+            handles[label] = h
+        (h,) = ax.plot(p["masked"].index, p["masked"].to_numpy(), color=SERIES[0], linewidth=2.0)
+        handles["Country spread (stale months removed)"] = h
+        for name, off in p["offsets"].items():
+            if off is not None:
+                style, _ = MILESTONE_STYLE[name]
+                ax.axvline(off, color=TEXT_SECONDARY, linewidth=0.9, linestyle=style)
+        ax.axvline(0, color=TEXT_PRIMARY, linewidth=1.2)
+        ax.set_xlim(*window)
+        ax.set_title(p["title"], color=TEXT_PRIMARY, fontsize=9, loc="left")
+    gray = plt.Line2D([], [], color="#bdbdbd", linewidth=1.0)
+    handles["Original values (incl. stale months)"] = gray
+    for style, label in MILESTONE_STYLE.values():
+        handles[label] = plt.Line2D([], [], color=TEXT_SECONDARY, linewidth=0.9, linestyle=style)
+    handles["Euro entry"] = plt.Line2D([], [], color=TEXT_PRIMARY, linewidth=1.2)
+    fig.legend(
+        handles.values(),
+        handles.keys(),
+        loc="lower center",
+        ncol=4,
+        frameon=False,
+        fontsize=8,
+        bbox_to_anchor=(0.5, 0.06),
+    )
+    fig.suptitle(
+        "Chart B: 10-year spread vs Bund (bp), months relative to euro entry "
+        f"({window[0]} to +{window[1]}); each panel has its own y-scale",
+        color=TEXT_PRIMARY,
+        fontsize=11,
+        x=0.01,
+        ha="left",
+    )
+    fig.text(0.01, 0.005, caption, fontsize=7, color=TEXT_SECONDARY, va="bottom")
+    fig.subplots_adjust(left=0.06, right=0.98, top=0.93, bottom=0.17, hspace=0.35, wspace=0.18)
+    for ax in axes[-1]:
+        ax.set_xlabel("Months relative to entry", color=TEXT_SECONDARY, fontsize=8)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, facecolor=SURFACE)
+    plt.close(fig)
+    return out_path
+
+
+def plot_h3_scatter(table: pd.DataFrame, rho: float, n: int, out_path: Path) -> Path:
+    """H3: pre-entry FX volatility vs total narrowing (included countries only)."""
+    fig, ax = plt.subplots(figsize=(9, 6), dpi=150)
+    fig.patch.set_facecolor(SURFACE)
+    _style(ax)
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    shown = table.dropna(subset=["narrowing_total"])
+    for _, r in shown.iterrows():
+        fixed = bool(r["near_fixed"])
+        ax.scatter(
+            r["fx_vol_annualised_pct"],
+            r["narrowing_total"],
+            s=70,
+            facecolor=SURFACE if fixed else SERIES[0],
+            edgecolor=SERIES[0],
+            linewidth=2,
+            zorder=3,
+        )
+        ax.annotate(
+            r["country"],
+            (r["fx_vol_annualised_pct"], r["narrowing_total"]),
+            xytext=(6, 4),
+            textcoords="offset points",
+            fontsize=9,
+            color=TEXT_PRIMARY,
+        )
+    ax.set_xlabel(
+        "FX volatility vs euro, 24 months before entry (annualised %, daily log changes)",
+        color=TEXT_PRIMARY,
+        fontsize=10,
+    )
+    ax.set_ylabel(
+        "Narrowing of spread vs Bund, month -60 to entry (bp)", color=TEXT_PRIMARY, fontsize=10
+    )
+    ax.set_title(
+        "H3: FX volatility before entry vs spread narrowing",
+        color=TEXT_PRIMARY,
+        fontsize=12,
+        loc="left",
+    )
+    excluded = ", ".join(table.loc[table["narrowing_total"].isna(), "country"]) or "none"
+    fig.text(
+        0.01,
+        0.01,
+        f"Hollow marker: near-fixed currency (volatility below 1% a year; data-based flag). "
+        f"Spearman rank correlation (reference only, no test): {rho:.2f}, n = {n}.\n"
+        f"Not shown (missing anchors after removing stale months): {excluded}. "
+        "Sources: ECB EXR (daily), ECB IRS (monthly).",
+        fontsize=7,
+        color=TEXT_SECONDARY,
+        va="bottom",
+    )
+    fig.subplots_adjust(left=0.1, right=0.97, top=0.92, bottom=0.18)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, facecolor=SURFACE)
+    plt.close(fig)
+    return out_path
+
+
 def plot_founders(
     spreads: pd.DataFrame, countries: tuple[str, ...], median: pd.Series, out_path: Path
 ) -> Path:
