@@ -1,0 +1,27 @@
+country,role,legacy_currency,eu_accession,erm_entry,erm2_entry,convergence_report,council_decision,euro_entry
+DE,Benchmark (founding member),,1958-01-01,1979-03-13,,1998-03,1998-05-03,1999-01-01
+AT,Founding member,,1995-01-01,1995-01-09,,1998-03,1998-05-03,1999-01-01
+BE,Founding member,,1958-01-01,1979-03-13,,1998-03,1998-05-03,1999-01-01
+ES,Founding member,,1986-01-01,1989-06-19,,1998-03,1998-05-03,1999-01-01
+FI,Founding member,,1995-01-01,1996-10-14,,1998-03,1998-05-03,1999-01-01
+FR,Founding member,,1958-01-01,1979-03-13,,1998-03,1998-05-03,1999-01-01
+IE,Founding member,,1973-01-01,1979-03-13,,1998-03,1998-05-03,1999-01-01
+IT,Founding member,,1958-01-01,1996-11-25,,1998-03,1998-05-03,1999-01-01
+NL,Founding member,,1958-01-01,1979-03-13,,1998-03,1998-05-03,1999-01-01
+PT,Founding member,,1986-01-01,1992-04-06,,1998-03,1998-05-03,1999-01-01
+GR,Later joiner,GRD,1981-01-01,1998-03-16,1999-01-01,,2000-06-19,2001-01-01
+SI,Later joiner,SIT,2004-05-01,,2004-06-28,2006-05,2006-07-11,2007-01-01
+CY,Later joiner,CYP,2004-05-01,,2005-05-02,2007-05,2007-07-10,2008-01-01
+MT,Later joiner,MTL,2004-05-01,,2005-05-02,2007-05,2007-07-10,2008-01-01
+SK,Later joiner,SKK,2004-05-01,,2005-11-28,2008-05,2008-07-08,2009-01-01
+LV,Later joiner,LVL,2004-05-01,,2005-05-02,2013-06,2013-07-09,2014-01-01
+LT,Later joiner,LTL,2004-05-01,,2004-06-28,2014-06,2014-07-23,2015-01-01
+HR,Later joiner,HRK,2013-07-01,,2020-07-10,2022-06-01,2022-07-12,2023-01-01
+BG,Later joiner,BGN,2007-01-01,,2020-07-10,2025-06-04,2025-07-08,2026-01-01
+PL,Non-adopter comparator,,2004-05-01,,,,,
+CZ,Non-adopter comparator,,2004-05-01,,,,,
+HU,Non-adopter comparator,,2004-05-01,,,,,
+RO,Non-adopter comparator (extra),,2007-01-01,,,,,
+DK,Comparator for GR,,1973-01-01,1979-03-13,1999-01-04,,,
+SE,Comparator for GR,,1995-01-01,,,,,
+GB,Comparator for GR,,1973-01-01,,,,,

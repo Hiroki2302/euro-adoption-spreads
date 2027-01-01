@@ -11,7 +11,17 @@ HEADER = "country,milestone,date,precision,status,source,source_url,note\n"
 
 def test_reference_table_is_valid() -> None:
     df = ms.load(TABLE)
-    assert set(df["country"]) == {e.country for e in config.ADOPTION_EVENTS}
+    joiners = {e.country for e in config.ADOPTION_EVENTS}
+    others = (
+        set(config.CHART_A_COUNTRIES)
+        | {config.BASE_COUNTRY}
+        | set(config.NON_ADOPTER_COMPARATORS)
+        | set(config.GR_COMPARATORS)
+        | set(config.EXTRA_NON_ADOPTERS)
+    )
+    assert joiners <= set(df["country"]) <= joiners | others
+    founders = df[df["country"].isin(config.CHART_A_COUNTRIES + (config.BASE_COUNTRY,))]
+    assert set(founders.loc[founders["milestone"] == "euro_entry", "date"]) == {"1999-01-01"}
 
 
 def test_reference_table_matches_config_dates() -> None:
