@@ -114,7 +114,8 @@ not blind to the data; they are fixed here so they are not tuned to the results.
 - `outputs/figures/exploratory/`: committed exploratory charts
 
 Pipeline: `uv run python -m euro_adoption_spreads.check_data` (download + tables), then
-`uv run python -m euro_adoption_spreads.explore` (charts).
+`uv run python -m euro_adoption_spreads.explore` (exploratory charts), then
+`uv run python -m euro_adoption_spreads.analyze` (Issue #9 tables and charts).
 
 ## Commands
 
