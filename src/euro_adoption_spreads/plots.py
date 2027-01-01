@@ -80,11 +80,24 @@ def plot_joiner(
     groups: dict[str, pd.Series],
     milestones: pd.DataFrame,
     out_path: Path,
+    stale: list[dict] | None = None,
 ) -> Path:
-    """Spread of one later joiner vs Bund over its full range, with comparison medians."""
+    """Spread of one later joiner vs Bund over its full range, with comparison medians.
+
+    `stale` lists runs of unchanged yield values for the country; they are shaded.
+    """
     fig, ax = plt.subplots(figsize=(12, 6), dpi=150)
     fig.patch.set_facecolor(SURFACE)
     _style(ax)
+    for run in stale or []:
+        ax.axvspan(
+            pd.Period(run["start"], "M").to_timestamp(),
+            (pd.Period(run["end"], "M") + 1).to_timestamp(),
+            color=GRID,
+            alpha=0.9,
+            linewidth=0,
+            zorder=0,
+        )
 
     own = spreads[country].dropna()
     start, end = own.index.min(), spreads.index.max()
@@ -107,7 +120,10 @@ def plot_joiner(
     fig.text(
         0.01,
         0.01,
-        NOTE + "\n* Milestone date not yet verified against an official source.",
+        NOTE
+        + "\n* Milestone date not yet verified against an official source. "
+        + "Gray bands: the country's yield is unchanged for 3+ consecutive months "
+        + "(possibly no market price; see reference/data_quality_notes.csv).",
         fontsize=7,
         color=TEXT_SECONDARY,
         va="bottom",
