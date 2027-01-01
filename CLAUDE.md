@@ -52,6 +52,17 @@ earlier. A group median is shown only for months where every member has a value.
   quoted), `project_spec` (from this spec, not yet checked) or `unverified` (no date).
   Never add a date that has not been checked; leave it empty and mark it `unverified`.
 
+## Data quality (found in Issue #7)
+
+- Some convergence yields stay **unchanged for months** (e.g. LT 0.16% from 2020-07 to
+  2022-10, BG 3.93% from 2024-02). While the Bund moves, this produces artificial spread
+  moves, including negative spreads. `outputs/tables/stale_runs.csv` lists every run of
+  3+ identical months; charts shade them. Official explanations, where found, are in
+  `reference/data_quality_notes.csv` (e.g. ECB: BG benchmark bond not traded since
+  10 January 2024). Eurostat data are identical, so they are no cross-check.
+- Treat stale periods as "no market price observed" candidates; do not drop or fill them
+  without a decision by the author.
+
 ## Data
 
 - Primary: ECB Data API, dataset `IRS` (long-term interest rates, monthly).

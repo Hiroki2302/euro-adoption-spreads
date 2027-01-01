@@ -3,46 +3,46 @@ GR,eu_accession,1981-01-01,day,verified,EU country page,https://european-union.e
 GR,erm_entry,1998-03-16,day,verified,ECB Convergence Report 2000,https://www.ecb.europa.eu/pub/pdf/conrep/cr2000en.pdf,Drachma joined the pre-1999 ERM (not ERM II)
 GR,erm2_entry,1999-01-01,day,verified,ECB Convergence Report 2000,https://www.ecb.europa.eu/pub/pdf/conrep/cr2000en.pdf,"Report: joined ERM II 'at the start of Stage Three of EMU', i.e. 1 January 1999"
 GR,convergence_report,,,unverified,ECB Convergence Report 2000,https://www.ecb.europa.eu/pub/pdf/conrep/cr2000en.pdf,Cover shows only the year 2000; statistics cut-off 14 April 2000; publication date not verified
-GR,council_decision,2000-06-19,day,project_spec,Project specification,,Not yet checked against the Official Journal
+GR,council_decision,2000-06-19,day,verified,"Council Decision 2000/427/EC of 19 June 2000 (OJ L 167, 7.7.2000)",https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000D0427,Decision number and date confirmed from the EUR-Lex document title and EUR-Lex summaries returned by web search; EUR-Lex pages returned an empty HTTP 202 to direct requests from this environment
 GR,euro_entry,2001-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/greece_en,
 SI,eu_accession,2004-05-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/slovenia_en,
 SI,erm2_entry,2004-06-28,day,verified,ECB Convergence Report May 2006,https://www.ecb.europa.eu/pub/pdf/conrep/cr2006en.pdf,"Report: 'Since 28 June 2004, when Slovenia joined ERM II'"
 SI,convergence_report,2006-05,month,verified,ECB Convergence Report May 2006,https://www.ecb.europa.eu/pub/pdf/conrep/cr2006en.pdf,Month from the cover; statistics cut-off 28 April 2006
-SI,council_decision,2006-07-11,day,project_spec,Project specification,,Not yet checked against the Official Journal
+SI,council_decision,2006-07-11,day,verified,"Council Decision 2006/495/EC of 11 July 2006 (OJ L 195, 15.7.2006)",https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32006D0495,Decision number and date confirmed from the EUR-Lex document title and EUR-Lex summaries returned by web search; EUR-Lex pages returned an empty HTTP 202 to direct requests from this environment
 SI,euro_entry,2007-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/slovenia_en,
 CY,eu_accession,2004-05-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en,
 CY,erm2_entry,2005-05-02,day,verified,ECB Convergence Report May 2007,https://www.ecb.europa.eu/pub/pdf/conrep/cr200705en.pdf,"Report: 'on 2 May 2005, Cyprus joined ERM II'"
 CY,convergence_report,2007-05,month,verified,ECB Convergence Report May 2007,https://www.ecb.europa.eu/pub/pdf/conrep/cr200705en.pdf,Month from the cover; statistics cut-off 26 April 2007
-CY,council_decision,2007-07-10,day,project_spec,Project specification,,Not yet checked against the Official Journal
+CY,council_decision,2007-07-10,day,verified,"Council Decision 2007/503/EC of 10 July 2007 (OJ L 186, 18.7.2007)",https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32007D0503,Decision number and date confirmed from the EUR-Lex document title and EUR-Lex summaries returned by web search; EUR-Lex pages returned an empty HTTP 202 to direct requests from this environment
 CY,euro_entry,2008-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/cyprus_en,
 MT,eu_accession,2004-05-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/malta_en,
 MT,erm2_entry,2005-05-02,day,verified,ECB Convergence Report May 2007,https://www.ecb.europa.eu/pub/pdf/conrep/cr200705en.pdf,"Report: 'Since 2 May 2005, the Maltese lira has been participating in ERM II'"
 MT,convergence_report,2007-05,month,verified,ECB Convergence Report May 2007,https://www.ecb.europa.eu/pub/pdf/conrep/cr200705en.pdf,Month from the cover; statistics cut-off 26 April 2007
-MT,council_decision,2007-07-10,day,project_spec,Project specification,,Not yet checked against the Official Journal
+MT,council_decision,2007-07-10,day,verified,"Council Decision 2007/504/EC of 10 July 2007 (OJ L 186, 18.7.2007)",https://eur-lex.europa.eu/eli/dec/2007/504/oj/eng,Decision number and date confirmed from the EUR-Lex document title and EUR-Lex summaries returned by web search; EUR-Lex pages returned an empty HTTP 202 to direct requests from this environment
 MT,euro_entry,2008-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/malta_en,
 SK,eu_accession,2004-05-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/slovakia_en,
-SK,erm2_entry,2005-11-28,day,verified,ECB Convergence Report May 2008,https://www.ecb.europa.eu/pub/pdf/conrep/cr200805en.pdf,"Report: 'ERM II since 28 November 2005'"
-SK,erm2_revaluation,2007-03-19,day,verified,ECB Convergence Report May 2008,https://www.ecb.europa.eu/pub/pdf/conrep/cr200805en.pdf,"Report table: new ERM II central rate in SKK/EUR from 19 March 2007"
+SK,erm2_entry,2005-11-28,day,verified,ECB Convergence Report May 2008,https://www.ecb.europa.eu/pub/pdf/conrep/cr200805en.pdf,Report: 'ERM II since 28 November 2005'
+SK,erm2_revaluation,2007-03-19,day,verified,ECB Convergence Report May 2008,https://www.ecb.europa.eu/pub/pdf/conrep/cr200805en.pdf,Report table: new ERM II central rate in SKK/EUR from 19 March 2007
 SK,convergence_report,2008-05,month,verified,ECB Convergence Report May 2008,https://www.ecb.europa.eu/pub/pdf/conrep/cr200805en.pdf,Month from the cover; statistics cut-off 18 April 2008
-SK,council_decision,2008-07-08,day,project_spec,Project specification,,Not yet checked against the Official Journal
+SK,council_decision,2008-07-08,day,verified,"Council Decision 2008/608/EC of 8 July 2008 (OJ L 195, 24.7.2008)",https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32008D0608,Decision number and date confirmed from the EUR-Lex document title and EUR-Lex summaries returned by web search; EUR-Lex pages returned an empty HTTP 202 to direct requests from this environment
 SK,euro_entry,2009-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/slovakia_en,
 LV,eu_accession,2004-05-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/latvia_en,
-LV,erm2_entry,2005-05-02,day,verified,ECB Convergence Report June 2013,https://www.ecb.europa.eu/pub/pdf/conrep/cr201306en.pdf,"Report: 'The Latvian lats joined ERM II on 2 May 2005'"
+LV,erm2_entry,2005-05-02,day,verified,ECB Convergence Report June 2013,https://www.ecb.europa.eu/pub/pdf/conrep/cr201306en.pdf,Report: 'The Latvian lats joined ERM II on 2 May 2005'
 LV,convergence_report,2013-06,month,verified,ECB Convergence Report June 2013,https://www.ecb.europa.eu/pub/pdf/conrep/cr201306en.pdf,Month from the cover; statistics cut-off 16 May 2013
-LV,council_decision,2013-07-09,day,project_spec,Project specification,,Not yet checked against the Official Journal
+LV,council_decision,2013-07-09,day,verified,"Council Decision 2013/387/EU of 9 July 2013 (OJ L 195, 18.7.2013)",https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32013D0387,Decision number and date confirmed from the EUR-Lex document title and EUR-Lex summaries returned by web search; EUR-Lex pages returned an empty HTTP 202 to direct requests from this environment
 LV,euro_entry,2014-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/latvia_en,
 LT,eu_accession,2004-05-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/lithuania_en,
-LT,erm2_entry,2004-06-28,day,verified,ECB Convergence Report June 2014,https://www.ecb.europa.eu/pub/pdf/conrep/cr201406en.pdf,"Report: 'joined ERM II on 28 June 2004'"
+LT,erm2_entry,2004-06-28,day,verified,ECB Convergence Report June 2014,https://www.ecb.europa.eu/pub/pdf/conrep/cr201406en.pdf,Report: 'joined ERM II on 28 June 2004'
 LT,convergence_report,2014-06,month,verified,ECB Convergence Report June 2014,https://www.ecb.europa.eu/pub/pdf/conrep/cr201406en.pdf,Month from the cover; statistics cut-off 15 May 2014
 LT,council_decision,2014-07-23,day,verified,Council Decision 2014/509/EU (OJ L 228),https://eur-lex.europa.eu/eli/dec/2014/509/oj/eng,Verified from the EUR-Lex listing and an Official Journal copy found by search
 LT,euro_entry,2015-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/lithuania_en,
 HR,eu_accession,2013-07-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/croatia_en,
 HR,erm2_entry,2020-07-10,day,verified,ECB Convergence Report June 2022,https://www.ecb.europa.eu/pub/pdf/conrep/ecb.cr202206~e0fe4e1874.en.pdf,"Report: 'On 10 July 2020 the ERM II parties decided, by mutual agreement, to include the Croatian kuna'; ECB intervention rates applied from 13 July 2020"
 HR,convergence_report,2022-06-01,day,verified,ECB Convergence Report June 2022,https://www.ecb.europa.eu/press/other-publications/convergence/html/ecb.cr202206~e0fe4e1874.en.html,Date from the ECB publication list; statistics cut-off 25 May 2022
-HR,council_decision,2022-07-12,day,project_spec,Project specification,,Not yet checked against the Official Journal
+HR,council_decision,2022-07-12,day,verified,"Council Decision (EU) 2022/1211 of 12 July 2022 (OJ L 187, 14.7.2022)",https://eur-lex.europa.eu/eli/dec/2022/1211/oj/eng,Decision number and date confirmed from the EUR-Lex document title and EUR-Lex summaries returned by web search; EUR-Lex pages returned an empty HTTP 202 to direct requests from this environment
 HR,euro_entry,2023-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/croatia_en,
 BG,eu_accession,2007-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/bulgaria_en,
 BG,erm2_entry,2020-07-10,day,verified,ECB Convergence Report June 2022,https://www.ecb.europa.eu/pub/pdf/conrep/ecb.cr202206~e0fe4e1874.en.pdf,"Report: 'On 10 July 2020 the ERM II parties decided, by mutual agreement, to include the Bulgarian lev'; ECB intervention rates applied from 13 July 2020"
 BG,convergence_report,2025-06-04,day,verified,ECB Convergence Report June 2025,https://www.ecb.europa.eu/press/other-publications/convergence/html/ecb.cr202506~8941e288b6.en.html,Date from the ECB publication list; statistics cut-off 19 May 2025
-BG,council_decision,2025-07-08,day,project_spec,Project specification,,Not yet checked against the Official Journal
+BG,council_decision,2025-07-08,day,verified,"Council Decision (EU) 2025/1407 of 8 July 2025 (OJ L, 2025/1407, 14.7.2025)",https://eur-lex.europa.eu/eli/dec/2025/1407/oj/eng,Decision number and date confirmed from the EUR-Lex document title and EUR-Lex summaries returned by web search; EUR-Lex pages returned an empty HTTP 202 to direct requests from this environment
 BG,euro_entry,2026-01-01,day,verified,EU country page,https://european-union.europa.eu/principles-countries-history/eu-countries/bulgaria_en,

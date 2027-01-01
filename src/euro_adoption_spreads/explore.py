@@ -10,14 +10,15 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from euro_adoption_spreads import config, ecb, plots, spreads
+from euro_adoption_spreads import config, ecb, plots, quality, spreads
 from euro_adoption_spreads import milestones as ms
 
 
 def run(raw_csv: Path, milestone_csv: Path, out_dir: Path) -> list[Path]:
     irs = ecb.parse_csv(raw_csv.read_text(encoding="utf-8"))
     irs = irs[irs["FREQ"] == "M"]
-    spr = spreads.spreads_bp(spreads.country_yields(irs))
+    yields = spreads.country_yields(irs)
+    spr = spreads.spreads_bp(yields)
     table = ms.load(milestone_csv)
 
     founders_median = spreads.group_median(spr, config.CHART_A_COUNTRIES)
@@ -39,6 +40,7 @@ def run(raw_csv: Path, milestone_csv: Path, out_dir: Path) -> list[Path]:
                 groups,
                 ms.for_country(table, event.country),
                 out_dir / f"joiner_{event.country}.png",
+                stale=quality.stale_runs(yields[event.country]),
             )
         )
     return paths

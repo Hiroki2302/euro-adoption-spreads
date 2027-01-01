@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from euro_adoption_spreads import availability, config, ecb
+from euro_adoption_spreads import availability, config, ecb, quality
 
 # Wildcard SDMX keys used to *search* for series; concrete keys come from the response.
 IRS_SEARCH_KEY = "...L40....."  # every IRS series with a 10-year maturity (TR_TYPE = L40)
@@ -240,6 +240,7 @@ def run(raw_dir: Path, out_dir: Path, get: ecb.Getter = ecb.http_get_text) -> pd
         columns=COVERAGE_COLUMNS,
     )
     coverage.to_csv(out_dir / "series_coverage.csv", index=False)
+    quality.stale_table(irs).to_csv(out_dir / "stale_runs.csv", index=False)
     return table
 
 
