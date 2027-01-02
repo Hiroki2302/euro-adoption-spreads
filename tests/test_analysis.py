@@ -48,3 +48,23 @@ def test_milestone_offsets_outside_window_is_none() -> None:
     )
     offs = analysis.milestone_offsets(ms, "LV", "2014-01-01")
     assert offs == {"erm2_entry": None, "convergence_report": -7, "council_decision": -6}
+
+
+def test_fx_volatility_window_length() -> None:
+    # GRD per EUR: flat until mid-2000, then alternating; Greece entered on 2001-01-01.
+    days = pd.bdate_range("1998-12-01", "2000-12-29")
+    rates = np.where(
+        days < pd.Timestamp("2000-07-01"), 340.0, 340.0 + 0.5 * (np.arange(len(days)) % 2)
+    )
+    exr = pd.DataFrame(
+        {
+            "KEY": "EXR.D.GRD.EUR.SP00.A",
+            "TIME_PERIOD": days.strftime("%Y-%m-%d"),
+            "OBS_VALUE": rates,
+        }
+    )
+    short = analysis.fx_volatility(exr, months=6).set_index("country").loc["GR"]
+    full = analysis.fx_volatility(exr).set_index("country").loc["GR"]
+    assert short["from"] == "2000-07-01"
+    assert full["from"] == "1999-01-01"
+    assert short["fx_vol_annualised_pct"] > full["fx_vol_annualised_pct"] > 0

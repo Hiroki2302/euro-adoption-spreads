@@ -117,6 +117,10 @@ Pipeline: `uv run python -m euro_adoption_spreads.check_data` (download + tables
 `uv run python -m euro_adoption_spreads.explore` (exploratory charts), then
 `uv run python -m euro_adoption_spreads.analyze` (Issue #9 tables and charts), then
 `uv run python -m euro_adoption_spreads.report_figures` (report figures and tables).
+Extra exploratory charts (3-month centred moving averages, not used in the report):
+`uv run python -m euro_adoption_spreads.normalized_time` (decision or ERM II entry = 0,
+euro entry = 100) and `uv run python -m euro_adoption_spreads.smoothed` (event time and
+per-country grids with ERM II and Council decision marked).
 The research report is in `report/report_en.md` and `report/report_ja.md`.
 
 ## Commands
