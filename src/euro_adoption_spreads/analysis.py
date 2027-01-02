@@ -124,15 +124,18 @@ def phase_rows(spr: pd.DataFrame, milestones: pd.DataFrame, data_label: str) -> 
     return rows
 
 
-def fx_volatility(exr: pd.DataFrame) -> pd.DataFrame:
-    """Annualised volatility of daily log changes over the 24 months before entry (rule 7)."""
+def fx_volatility(exr: pd.DataFrame, months: int = config.EVENT_MONTHS_BEFORE) -> pd.DataFrame:
+    """Annualised volatility of daily log changes over the months before entry (rule 7).
+
+    The rule uses 24 months (the default); shorter windows are for sensitivity charts only.
+    """
     rows = []
     for event in config.ADOPTION_EVENTS:
         key = f"EXR.D.{event.legacy_currency}.EUR.SP00.A"
         obs = exr[exr["KEY"] == key].dropna(subset=["OBS_VALUE"])
         dates = pd.to_datetime(obs["TIME_PERIOD"])
         entry = pd.Timestamp(event.entry)
-        start = entry - pd.DateOffset(months=config.EVENT_MONTHS_BEFORE)
+        start = entry - pd.DateOffset(months=months)
         inside = (dates >= start) & (dates < entry)
         rates = obs.loc[inside, "OBS_VALUE"].astype(float).to_numpy()
         changes = np.diff(np.log(rates))
